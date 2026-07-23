@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jason Hathaway — Business Analysis &amp; Data-Driven Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0E14;
+    --ink-soft:#131826;
+    --panel:#161c2c;
+    --grid-line:#232b3d;
+    --paper:#ECEAE2;
+    --paper-dim:#9DA0AC;
+    --teal:#4FD1B8;
+    --teal-dim:#2C6B60;
+    --amber:#E8A33D;
+    --amber-dim:#7A5424;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --max:1100px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 44px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 44px 100%,
+      var(--ink);
+    background-attachment:fixed;
+    color:var(--paper);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--teal); color:var(--ink);}
+
+  :focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,14,20,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--grid-line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:var(--max); margin:0 auto;
+  }
+  .nav-name{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.05rem;
+    letter-spacing:0.01em;
+  }
+  .nav-name span{color:var(--teal);}
+  .nav-links{
+    display:flex; gap:26px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    list-style:none; margin:0; padding:0;
+  }
+  .nav-links a{
+    text-decoration:none; color:var(--paper-dim);
+    transition:color .2s ease;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+  }
+  .nav-links a:hover{color:var(--teal); border-color:var(--teal);}
+  .nav-links{display:none;}
+  @media(min-width:720px){ .nav-links{display:flex;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:76px 0 40px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px; border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 4px rgba(232,163,61,0.15);
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(2.1rem, 5.2vw, 3.6rem);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin:0 0 22px;
+    max-width:14ch;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--amber);
+  }
+  .hero-sub{
+    font-size:1.05rem;
+    color:var(--paper-dim);
+    max-width:56ch;
+    margin:0 0 30px;
+  }
+  .hero-contact{
+    display:flex; flex-wrap:wrap; gap:18px;
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--paper-dim);
+  }
+  .hero-contact a{text-decoration:none; border-bottom:1px solid var(--grid-line); transition:border-color .2s, color .2s;}
+  .hero-contact a:hover{color:var(--teal); border-color:var(--teal);}
+
+  /* ---------- SIGNATURE CHART ---------- */
+  .chart-panel{
+    margin-top:52px;
+    background:var(--panel);
+    border:1px solid var(--grid-line);
+    border-radius:6px;
+    padding:26px 26px 18px;
+  }
+  .chart-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:8px 20px;
+    margin-bottom:6px;
+  }
+  .chart-title{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+  }
+  .chart-title b{color:var(--paper); font-weight:600;}
+  .chart-legend{
+    display:flex; gap:16px;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--paper-dim);
+  }
+  .chart-legend span{display:inline-flex; align-items:center; gap:6px;}
+  .dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+  .dot.teal{background:var(--teal);}
+  .dot.amber{background:var(--amber);}
+
+  svg.chart{width:100%; height:auto; display:block; margin-top:8px;}
+  .chart-line{
+    fill:none;
+    stroke:var(--teal);
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-dasharray:900;
+    stroke-dashoffset:900;
+    animation:draw 2.1s ease forwards 0.3s;
+  }
+  .chart-line.danger{
+    stroke:var(--amber);
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  .threshold-marker circle{
+    fill:var(--amber);
+    opacity:0;
+    animation:pop .5s ease forwards 2.2s;
+  }
+  .threshold-marker circle.ring{
+    fill:none; stroke:var(--amber); stroke-width:1.5;
+    opacity:0;
+    animation:ring 1.8s ease-out infinite 2.4s;
+  }
+  @keyframes pop{ to{opacity:1;} }
+  @keyframes ring{
+    0%{opacity:.6; r:5;}
+    100%{opacity:0; r:16;}
+  }
+  .threshold-label{
+    opacity:0;
+    animation:pop .5s ease forwards 2.3s;
+  }
+  .axis-label{
+    font-family:var(--font-mono);
+    fill:var(--paper-dim);
+    font-size:11px;
+  }
+  .grid-line{stroke:var(--grid-line); stroke-width:1;}
+
+  @media (prefers-reduced-motion: reduce){
+    .chart-line{animation:none; stroke-dashoffset:0;}
+    .threshold-marker circle, .threshold-label{animation:none; opacity:1;}
+    .threshold-marker circle.ring{animation:none; opacity:0;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- METRICS STRIP ---------- */
+  .metrics{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--grid-line);
+    border:1px solid var(--grid-line);
+    margin:56px 0;
+  }
+  @media(min-width:720px){ .metrics{grid-template-columns:repeat(4,1fr);} }
+  .metric{
+    background:var(--ink-soft);
+    padding:24px 20px;
+  }
+  .metric b{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:clamp(1.5rem,3vw,2rem);
+    color:var(--teal);
+    letter-spacing:-0.01em;
+  }
+  .metric span{
+    font-size:0.82rem;
+    color:var(--paper-dim);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:60px 0;}
+  .section-head{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:34px;
+  }
+  .tag{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    letter-spacing:0.06em;
+    color:var(--amber);
+    border:1px solid var(--amber-dim);
+    padding:4px 10px;
+    border-radius:3px;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.5rem;
+    margin:0;
+  }
+  .section-rule{
+    flex:1;
+    height:1px;
+    background:var(--grid-line);
+  }
+
+  /* ---------- EXPERIENCE LEDGER ---------- */
+  .entry{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:6px 32px;
+    padding:26px 0;
+    border-top:1px solid var(--grid-line);
+  }
+  @media(min-width:760px){
+    .entry{grid-template-columns:230px 1fr;}
+  }
+  .entry:last-child{border-bottom:1px solid var(--grid-line);}
+  .entry-meta .role{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.08rem;
+    color:var(--paper);
+    margin:0 0 2px;
+  }
+  .entry-meta .org{color:var(--teal); font-weight:500;}
+  .entry-meta .dates{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    color:var(--paper-dim);
+    margin-top:8px;
+  }
+  .entry-meta .loc{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    color:var(--paper-dim);
+  }
+  ul.bullets{
+    margin:0; padding:0; list-style:none;
+  }
+  ul.bullets li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:11px;
+    color:#D9D7CE;
+    font-size:0.95rem;
+  }
+  ul.bullets li::before{
+    content:"›";
+    position:absolute; left:0; top:0;
+    color:var(--amber);
+    font-family:var(--font-mono);
+  }
+  ul.bullets .num{
+    font-family:var(--font-mono);
+    color:var(--teal);
+    font-weight:500;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  @media(min-width:760px){ .projects{grid-template-columns:1fr 1fr;} }
+  .card{
+    background:var(--ink-soft);
+    border:1px solid var(--grid-line);
+    border-radius:6px;
+    padding:26px;
+    display:flex; flex-direction:column;
+  }
+  .card .stack{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--paper-dim);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    margin-bottom:10px;
+  }
+  .card h3{
+    font-family:var(--font-display);
+    font-size:1.15rem;
+    margin:0 0 6px;
+  }
+  .card .period{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    color:var(--teal);
+    margin-bottom:14px;
+    display:block;
+  }
+  .card ul.bullets{margin-bottom:0;}
+  .card .callout{
+    margin-top:auto;
+    padding-top:16px;
+    border-top:1px solid var(--grid-line);
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--amber);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:26px;
+  }
+  @media(min-width:760px){ .skill-groups{grid-template-columns:repeat(2,1fr);} }
+  .skill-group h4{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--paper-dim);
+    margin:0 0 12px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--grid-line);
+  }
+  .pillbox{
+    display:flex; flex-wrap:wrap; gap:8px;
+  }
+  .pill{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--paper);
+    background:var(--panel);
+    border:1px solid var(--grid-line);
+    padding:6px 11px;
+    border-radius:3px;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu{
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px;
+    padding:26px;
+    background:var(--ink-soft);
+    border:1px solid var(--grid-line);
+    border-radius:6px;
+  }
+  .edu h3{
+    font-family:var(--font-display);
+    font-size:1.1rem;
+    margin:0 0 4px;
+  }
+  .edu .school{color:var(--teal);}
+  .edu .honors{
+    font-size:0.88rem;
+    color:var(--paper-dim);
+    max-width:46ch;
+  }
+  .edu .dates{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--paper-dim);
+    text-align:right;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--grid-line);
+    padding:38px 0 60px;
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px;
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--paper-dim);
+  }
+  footer a{text-decoration:none; border-bottom:1px solid var(--grid-line);}
+  footer a:hover{color:var(--teal); border-color:var(--teal);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-name">Jason <span>Hathaway</span></div>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="mailto:jasonhathawayy@gmail.com">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Chicago, IL — Data Analyst</div>
+    <h1>Finding the point where a process stops working <em>before it breaks.</em></h1>
+    <p class="hero-sub">
+      I'm Jason Hathaway — a business analyst who works at the intersection of customer experience data,
+      workflow automation, and strategic decision-making. I turn messy operational data into the roadmaps
+      executives act on.
+    </p>
+    <div class="hero-contact">
+      <a href="mailto:jasonhathawayy@gmail.com">jasonhathawayy@gmail.com</a>
+      <a href="tel:5134104348">513-410-4348</a>
+      <a href="https://linkedin.com/in/jasonhathaway" target="_blank" rel="noopener">linkedin.com/in/jasonhathaway</a>
+    </div>
+
+    <div class="chart-panel reveal">
+      <div class="chart-head">
+        <div class="chart-title"><b>The CX Turning Point</b> — effort vs. loyalty, 150,000+ interactions</div>
+        <div class="chart-legend">
+          <span><i class="dot teal"></i>Stable zone</span>
+          <span><i class="dot amber"></i>Instability zone</span>
+        </div>
+      </div>
+      <svg class="chart" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart showing customer loyalty holding steady as effort score rises, then fracturing sharply past a CES score of 4.6, the threshold identified in Jason's CX Turning Point project.">
+        <line class="grid-line" x1="0" y1="60" x2="900" y2="60"></line>
+        <line class="grid-line" x1="0" y1="130" x2="900" y2="130"></line>
+        <line class="grid-line" x1="0" y1="200" x2="900" y2="200"></line>
+
+        <path class="chart-line" d="M20,150 C160,140 300,132 430,128" />
+        <path class="chart-line danger" d="M430,128 C520,124 560,80 620,55 C680,32 760,26 880,20" />
+
+        <g class="threshold-marker">
+          <circle class="ring" cx="430" cy="128" r="5"></circle>
+          <circle cx="430" cy="128" r="5"></circle>
+        </g>
+        <text class="threshold-label axis-label" x="440" y="112" fill="#E8A33D">CES 4.6 threshold</text>
+
+        <text class="axis-label" x="10" y="245">Low effort</text>
+        <text class="axis-label" x="820" y="245">High effort</text>
+        <text class="axis-label" x="10" y="20">Loyalty risk climbs sharply →</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="metrics reveal">
+    <div class="metric"><b>140%</b><span>NPS performance vs. industry benchmark, achieved for select partners</span></div>
+    <div class="metric"><b>33%</b><span>Avg. turnaround reduction across 70+ projects via a multi-agent AI framework</span></div>
+    <div class="metric"><b>45%</b><span>Reduction in manual effort from 20+ automated workflows</span></div>
+    <div class="metric"><b>40+</b><span>Financial institutions supported, ranging $50MM–$20B in size</span></div>
+  </div>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="tag">Experience</span>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-meta">
+        <p class="role">Data Analyst</p>
+        <p class="org">Support EXP</p>
+        <span class="loc">Centerville, OH</span>
+        <span class="dates">June 2025 – Present</span>
+      </div>
+      <ul class="bullets">
+        <li>Partner with stakeholders across <span class="num">40+</span> financial institutions ($50MM–$20B in size) to analyze CX data and deliver strategic recommendations supporting NPS performance up to <span class="num">140%</span> above industry benchmarks</li>
+        <li>Architect and implement a multi-agent AI framework standardizing research, planning, execution, and QA across <span class="num">70+</span> projects, reducing turnaround time by an average of <span class="num">33%</span></li>
+        <li>Automate <span class="num">20+</span> workflows using SQL Server Agent, SFTP, and ThinkAutomation, reducing manual effort by <span class="num">45%</span> and eliminating bottlenecks</li>
+        <li>Gather business requirements and translate them into detailed roadmaps guiding <span class="num">10+</span> C-suite executive initiatives</li>
+        <li>Rebuild surveys for a $3B bank to map referability drivers by transaction type, boosting analytics accuracy by <span class="num">35%</span></li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-meta">
+        <p class="role">Strategic Advisory Apprentice</p>
+        <p class="org">William Blair</p>
+        <span class="loc">Chicago, IL</span>
+        <span class="dates">July 2024 – August 2024</span>
+      </div>
+      <ul class="bullets">
+        <li>Led strategic planning and market positioning for the sale of a packaging firm as part of a sell-side team of <span class="num">3</span></li>
+        <li>Identified <span class="num">15</span> potential buyers through analysis of financial profile, strategic fit, and acquisition appetite</li>
+        <li>Performed comps, precedent transactions, DCF, and LBO analyses in Excel to inform a final valuation of <span class="num">$850MM</span></li>
+        <li>Quantified investment risk via WACC calculations, structured debt/equity financing on a 35/65 basis, and presented findings in person to a Managing Director</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-meta">
+        <p class="role">Consulting Intern</p>
+        <p class="org">Braathe Enterprises</p>
+        <span class="loc">Saratoga Springs, NY</span>
+        <span class="dates">June 2024 – August 2024</span>
+      </div>
+      <ul class="bullets">
+        <li>Crafted a new operating model with the Founder/CEO to redesign organizational structure around digital business units, driving a <span class="num">20%</span> increase in workflow efficiency</li>
+        <li>Conducted valuation and forecasting analyses supporting strategic direction across <span class="num">6</span> client engagements</li>
+        <li>Led a research project with a team of <span class="num">3</span> on recent M&amp;A market activity and published the findings in a report</li>
+      </ul>
+    </div>
+
+    <div class="entry reveal">
+      <div class="entry-meta">
+        <p class="role">Advisory Intern</p>
+        <p class="org">Transamerica</p>
+        <span class="loc">Centerville, OH</span>
+        <span class="dates">May 2023 – August 2023</span>
+      </div>
+      <ul class="bullets">
+        <li>Developed tailored financial improvement strategies for clients by analyzing individual needs and portfolio data</li>
+        <li>Assessed risk aversion while collaborating with certified advisors to resolve active case challenges</li>
+        <li>Directed <span class="num">12</span> field advising meetings with personal clients under a Senior Marketing Director</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="tag">Projects</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="projects">
+      <div class="card reveal">
+        <span class="stack">SQL Server · Power BI · Excel</span>
+        <h3>The CX Turning Point</h3>
+        <span class="period">Nov 2025 – Feb 2026</span>
+        <ul class="bullets">
+          <li>Analyzed <span class="num">150,000+</span> customer interactions across years, channels, and institutions to identify the CES <span class="num">4.6</span> effort-instability threshold where loyalty begins to fracture</li>
+          <li>Designed the NPS × Effort Matrix featured in Support EXP's executive insight report</li>
+        </ul>
+        <div class="callout">Top billing in The Financial Brand — reached 50,000+ senior financial institution leaders</div>
+      </div>
+      <div class="card reveal">
+        <span class="stack">Python · OpenAI API · MySQL</span>
+        <h3>Sozo AI</h3>
+        <span class="period">Jan 2025 – May 2025</span>
+        <ul class="bullets">
+          <li>Built an MVP for an AI-powered food management app: receipt scanning, inventory tracking, and LLM-generated recipe recommendations addressing a $729M market opportunity</li>
+          <li>Built a MySQL backend and OpenAI-powered recommendation engine, then modeled 5-year financial projections (5:1 LTV:CAC)</li>
+        </ul>
+        <div class="callout">Pitched commercialization strategy to 12 entrepreneurs, investors, and university alumni</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="tag">Skills</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <h4>Data Analytics</h4>
+        <div class="pillbox">
+          <span class="pill">SQL Server</span><span class="pill">MySQL</span><span class="pill">Snowflake</span>
+          <span class="pill">Power BI</span><span class="pill">Tableau</span><span class="pill">Excel</span>
+          <span class="pill">Data Visualization</span><span class="pill">Dashboarding</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Business Analysis</h4>
+        <div class="pillbox">
+          <span class="pill">Requirements Gathering</span><span class="pill">Process Improvement</span>
+          <span class="pill">Strategic Planning</span><span class="pill">Stakeholder Management</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Technology &amp; Automation</h4>
+        <div class="pillbox">
+          <span class="pill">AI Agent Development</span><span class="pill">Workflow Design</span>
+          <span class="pill">Process Automation</span><span class="pill">Python</span><span class="pill">VBA</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Tools</h4>
+        <div class="pillbox">
+          <span class="pill">Jira</span><span class="pill">Power Automate</span><span class="pill">Confluence</span>
+          <span class="pill">Salesforce</span><span class="pill">SharePoint</span><span class="pill">Visio</span>
+          <span class="pill">Microsoft Office Suite</span><span class="pill">Agile</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head">
+      <span class="tag">Education</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="edu reveal">
+      <div>
+        <h3>Bachelor of Science in Finance, Minor in Computer Science</h3>
+        <p class="school">Miami University — Oxford, OH</p>
+        <p class="honors">Cum Laude · 4-Year Redhawk Merit Scholar ($10,000 annually) · Chicago Finance Scholar ($2,600)</p>
+      </div>
+      <div class="dates">August 2021 – May 2025</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Jason Hathaway</span>
+  <span><a href="mailto:jasonhathawayy@gmail.com">jasonhathawayy@gmail.com</a> · <a href="https://linkedin.com/in/jasonhathaway" target="_blank" rel="noopener">LinkedIn</a></span>
+</footer>
+
+<script>
+  const targets = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.12});
+    targets.forEach(t=>io.observe(t));
+  } else {
+    targets.forEach(t=>t.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
