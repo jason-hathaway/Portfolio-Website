@@ -9,16 +9,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#EFEEE7;
-    --panel:#F8F7F2;
+    --paper:#F1EFE6;
+    --panel:#FBFAF5;
     --ink:#1C1B17;
     --ink-soft:#5B5A50;
     --ink-faint:#8A8878;
-    --navy:#16263F;
-    --brass:#93712A;
-    --brass-deep:#6E5420;
-    --line:#D9D5C8;
-    --line-soft:#E4E1D5;
+    --forest:#16281E;
+    --green:#2B613F;
+    --green-deep:#1E4A2F;
+    --green-light:#E1EAE2;
+    --green-mid:#4C8464;
+    --cream:#F7F5EC;
+    --line:#D7DBD0;
+    --line-soft:#E3E6DC;
     --font-display:'Fraunces', serif;
     --font-body:'Inter', sans-serif;
     --font-mono:'IBM Plex Mono', monospace;
@@ -36,8 +39,8 @@
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit;}
-  ::selection{background:var(--brass); color:var(--panel);}
-  :focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
+  ::selection{background:var(--green); color:var(--panel);}
+  :focus-visible{outline:2px solid var(--green); outline-offset:3px;}
   img,svg{display:block; max-width:100%;}
 
   @media (prefers-reduced-motion: reduce){
@@ -62,7 +65,8 @@
     display:flex;
     flex-direction:column;
     justify-content:space-between;
-    border-right:1px solid var(--line);
+    background:var(--green);
+    color:var(--cream);
   }
   .mark{
     width:34px; height:34px;
@@ -75,10 +79,11 @@
     line-height:1.2;
     letter-spacing:-0.01em;
     margin:0 0 6px;
+    color:#fff;
   }
   .side-top .title{
     font-size:0.86rem;
-    color:var(--ink-soft);
+    color:rgba(247,245,236,0.72);
     margin:0 0 30px;
     max-width:22ch;
   }
@@ -90,30 +95,47 @@
     display:block;
     text-decoration:none;
     font-size:0.86rem;
-    color:var(--ink-soft);
-    padding:7px 0;
-    border-left:2px solid transparent;
-    padding-left:12px;
-    margin-left:-12px;
-    transition:color .18s ease, border-color .18s ease;
+    color:rgba(247,245,236,0.62);
+    padding:7px 10px;
+    border-radius:5px;
+    margin-left:-10px;
+    transition:color .18s ease, background-color .18s ease;
   }
   .side-nav a:hover, .side-nav a.active{
-    color:var(--ink);
-    border-color:var(--brass);
+    color:#fff;
+    background:rgba(255,255,255,0.1);
+  }
+  .status-badge{
+    display:inline-flex; align-items:center; gap:7px;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--cream);
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:20px;
+    padding:7px 12px;
+    margin:0 0 22px;
+    line-height:1.3;
+  }
+  .status-badge .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:#8FD9AC;
+    flex:0 0 auto;
+    box-shadow:0 0 0 3px rgba(143,217,172,0.25);
   }
   .side-bottom{
     display:flex; flex-direction:column; gap:8px;
     font-family:var(--font-mono);
     font-size:0.76rem;
-    color:var(--ink-faint);
+    color:rgba(247,245,236,0.55);
   }
   .side-bottom a{
     text-decoration:none;
-    color:var(--ink-soft);
+    color:rgba(247,245,236,0.85);
     border-bottom:1px solid transparent;
     transition:color .18s ease, border-color .18s ease;
   }
-  .side-bottom a:hover{color:var(--brass-deep); border-color:var(--brass);}
+  .side-bottom a:hover{color:#fff; border-color:rgba(255,255,255,0.5);}
 
   .sidebar-toggle{display:none;}
 
@@ -121,27 +143,28 @@
     .shell{display:block;}
     .sidebar{
       position:relative; height:auto; width:100%; flex:none;
-      padding:28px 24px; border-right:none; border-bottom:1px solid var(--line);
-      flex-direction:row; align-items:center; flex-wrap:wrap; gap:20px;
+      padding:24px; border-right:none;
+      flex-direction:row; align-items:center; flex-wrap:wrap; gap:16px;
     }
     .mark{margin-bottom:0;}
     .side-top{display:flex; align-items:center; gap:14px; flex:1 1 auto;}
     .side-top .name{font-size:1.2rem; margin:0;}
     .side-top .title{display:none;}
+    .side-top .status-badge{display:none;}
     .side-nav{
       display:none;
-      flex-direction:row; flex-wrap:wrap; gap:4px 18px;
-      width:100%; order:3;
-      padding-top:16px; border-top:1px solid var(--line-soft); margin-top:4px;
+      flex-direction:row; flex-wrap:wrap; gap:4px 10px;
+      width:100%; order:4;
+      padding-top:14px; border-top:1px solid rgba(255,255,255,0.18); margin-top:2px;
     }
     .side-nav.open{display:flex;}
-    .side-nav a{padding:2px 0; margin:0; border-left:none;}
-    .side-bottom{flex-direction:row; flex-wrap:wrap; gap:14px 18px;}
+    .side-nav a{padding:4px 10px; margin:0;}
+    .side-bottom{flex-direction:row; flex-wrap:wrap; gap:10px 16px; order:5; width:100%;}
     .sidebar-toggle{
       display:inline-flex; align-items:center; gap:6px;
-      background:none; border:1px solid var(--line); border-radius:20px;
+      background:none; border:1px solid rgba(255,255,255,0.35); border-radius:20px;
       padding:6px 14px; font-family:var(--font-mono); font-size:0.72rem;
-      color:var(--ink-soft); cursor:pointer;
+      color:var(--cream); cursor:pointer;
     }
   }
 
@@ -161,7 +184,7 @@
     font-size:0.74rem;
     letter-spacing:0.07em;
     text-transform:uppercase;
-    color:var(--brass-deep);
+    color:var(--green-deep);
     margin:0 0 20px;
   }
   h1{
@@ -176,7 +199,7 @@
   h1 em{
     font-style:italic;
     font-weight:400;
-    color:var(--brass-deep);
+    color:var(--green-deep);
   }
   .hero-lede{
     font-size:1.05rem;
@@ -192,48 +215,91 @@
   }
   .hero-bio strong{color:var(--ink); font-weight:600;}
 
+  /* ---------- FOCUS ROW ---------- */
+  .focus-row{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+    margin:0 0 52px;
+  }
+  .focus{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 20px 22px;
+    position:relative;
+  }
+  .focus-icon{
+    display:inline-flex;
+    align-items:center; justify-content:center;
+    width:26px; height:26px;
+    border-radius:7px;
+    background:var(--green);
+    color:#fff;
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    font-weight:500;
+    margin-bottom:14px;
+  }
+  .focus h4{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:0.92rem;
+    color:var(--ink);
+    margin:0 0 8px;
+  }
+  .focus p{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    margin:0;
+    line-height:1.5;
+  }
+  @media(max-width:640px){
+    .focus-row{grid-template-columns:1fr; gap:12px;}
+  }
+
   /* ---------- STAT ROW ---------- */
   .stat-row{
     display:grid;
     grid-template-columns:repeat(4, 1fr);
-    gap:0;
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
+    gap:12px;
     margin:0 0 64px;
   }
   .stat{
-    padding:22px 18px 22px 0;
-    border-left:1px solid var(--line);
-    padding-left:18px;
+    background:var(--green-light);
+    border-radius:10px;
+    padding:20px 18px;
   }
-  .stat:first-child{border-left:none; padding-left:0;}
   .stat b{
     display:block;
     font-family:var(--font-display);
-    font-weight:500;
-    font-size:1.7rem;
-    color:var(--navy);
+    font-weight:600;
+    font-size:1.9rem;
+    color:var(--green-deep);
     margin-bottom:6px;
   }
   .stat span{
-    font-size:0.8rem;
+    font-size:0.78rem;
     color:var(--ink-soft);
     line-height:1.4;
   }
   @media(max-width:640px){
-    .stat-row{grid-template-columns:repeat(2, 1fr); row-gap:20px;}
-    .stat:nth-child(3){border-left:none; padding-left:0;}
+    .stat-row{grid-template-columns:repeat(2, 1fr);}
   }
 
   /* ---------- SECTION HEADS ---------- */
   section{margin-bottom:68px;}
   .section-head{
-    display:flex; align-items:baseline; gap:14px;
+    display:flex; align-items:center; gap:14px;
     margin-bottom:30px;
   }
   .section-head .glyph{
-    width:16px; height:16px; flex:0 0 auto; color:var(--brass);
+    width:30px; height:30px; flex:0 0 auto;
+    border-radius:8px;
+    background:var(--green);
+    display:flex; align-items:center; justify-content:center;
   }
+  .section-head .glyph svg{width:15px; height:15px;}
   .section-head h2{
     font-family:var(--font-display);
     font-weight:500;
@@ -243,16 +309,20 @@
   }
   .section-head .rule{
     flex:1 1 auto;
-    height:1px;
+    height:2px;
     background:var(--line);
+    border-radius:2px;
   }
 
   /* ---------- EXPERIENCE ---------- */
   .entry{
-    padding:26px 0;
-    border-bottom:1px solid var(--line-soft);
+    padding:22px 24px;
+    margin-bottom:14px;
+    background:var(--panel);
+    border-left:4px solid var(--green);
+    border-radius:0 10px 10px 0;
   }
-  .entry:last-child{border-bottom:none;}
+  .entry:last-child{margin-bottom:0;}
   .entry-head{
     display:flex; justify-content:space-between; align-items:baseline;
     gap:16px; flex-wrap:wrap;
@@ -264,13 +334,19 @@
     font-size:1.12rem;
     margin:0;
   }
-  .entry-org{color:var(--brass-deep); font-weight:500;}
+  .entry-org{color:var(--green-deep); font-weight:600;}
   .entry-meta{
     font-family:var(--font-mono);
     font-size:0.76rem;
     color:var(--ink-faint);
     text-align:right;
     white-space:nowrap;
+  }
+  .entry-frame{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin:0 0 14px;
   }
   .entry ul{
     margin:0; padding-left:18px;
@@ -279,14 +355,59 @@
   }
   .entry li{margin-bottom:8px;}
   .entry li:last-child{margin-bottom:0;}
-  .entry li::marker{color:var(--brass);}
+  .entry li::marker{color:var(--green);}
   .num{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums;}
+
+  .entry-grouped .entry-frame{margin-bottom:6px;}
+  .sub-role{
+    position:relative;
+    margin-left:6px;
+    padding:16px 0 16px 22px;
+    border-left:2px solid var(--line);
+  }
+  .sub-role:last-child{padding-bottom:2px;}
+  .sub-role::before{
+    content:'';
+    position:absolute;
+    left:-6px; top:20px;
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--green);
+    border:2px solid var(--panel);
+  }
+  .sub-role-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap:12px; flex-wrap:wrap;
+    margin-bottom:8px;
+  }
+  .sub-role-head h5{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1rem;
+    margin:0;
+    color:var(--ink);
+  }
+  .sub-dates{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--ink-faint);
+    white-space:nowrap;
+  }
+  .sub-role ul{
+    margin:0; padding-left:18px;
+    color:var(--ink-soft);
+    font-size:0.94rem;
+  }
+  .sub-role li{margin-bottom:8px;}
+  .sub-role li:last-child{margin-bottom:0;}
+  .sub-role li::marker{color:var(--green);}
 
   /* ---------- PROJECTS ---------- */
   .case{
     background:var(--panel);
     border:1px solid var(--line);
-    border-radius:2px;
+    border-top:4px solid var(--green);
+    border-radius:4px;
     padding:32px 34px;
     margin-bottom:22px;
   }
@@ -309,9 +430,13 @@
     white-space:nowrap;
   }
   .case-stack{
+    display:inline-block;
     font-family:var(--font-mono);
-    font-size:0.74rem;
-    color:var(--brass-deep);
+    font-size:0.72rem;
+    color:var(--green-deep);
+    background:var(--green-light);
+    padding:4px 10px;
+    border-radius:20px;
     margin-bottom:18px;
   }
   .case-body{font-size:0.94rem; color:var(--ink-soft);}
@@ -331,31 +456,61 @@
     padding-top:16px;
     border-top:1px solid var(--line);
     font-size:0.9rem;
-    color:var(--navy);
+    color:var(--forest);
     font-style:italic;
     font-family:var(--font-display);
   }
-
-  .chart-wrap{margin:20px 0 22px;}
-  svg.chart{width:100%; height:auto;}
-  .chart-line{
-    fill:none; stroke:var(--ink-faint); stroke-width:2; stroke-linecap:round;
+  .case-links{
+    display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px;
+    margin-top:14px;
   }
-  .chart-line.danger{stroke:var(--brass-deep);}
+  .case-links-label{
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .case-links a{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--green-deep);
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    transition:color .18s ease, border-color .18s ease;
+  }
+  .case-links a:hover{color:var(--forest); border-color:var(--green);}
+
+  .chart-wrap{margin:24px 0 22px;}
+  svg.chart{width:100%; height:auto; overflow:visible;}
   .chart-grid{stroke:var(--line); stroke-width:1;}
+  .chart-instability{stroke:var(--green-deep); stroke-width:1.4;}
+  .chart-trend{fill:none; stroke:var(--ink-faint); stroke-width:1.4; stroke-dasharray:1 5; stroke-linecap:round;}
+  .scatter-dot{fill:var(--green); opacity:0.78;}
   .chart-axis{
     font-family:var(--font-mono); font-size:10px; fill:var(--ink-faint);
   }
-  .chart-marker circle{fill:var(--brass-deep);}
+  .chart-axis-title{
+    font-family:var(--font-mono); font-size:10px; fill:var(--ink-faint); letter-spacing:0.02em;
+  }
+  .chart-r2{
+    font-family:var(--font-mono); font-size:10.5px; fill:var(--ink-soft); font-weight:500;
+  }
   .chart-marker-label{
-    font-family:var(--font-mono); font-size:10.5px; fill:var(--brass-deep); font-weight:500;
+    font-family:var(--font-mono); font-size:10.5px; fill:var(--green-deep); font-weight:500;
+  }
+  .chart-zone{
+    font-family:var(--font-mono); font-size:10.5px; fill:var(--ink-soft); font-weight:500; text-transform:uppercase; letter-spacing:0.03em;
+  }
+  .chart-zone-sub{
+    font-family:var(--font-mono); font-size:9px; fill:var(--ink-faint);
   }
 
   /* ---------- SKILLS ---------- */
   .skill-groups{
     display:grid;
     grid-template-columns:repeat(2, 1fr);
-    gap:28px 40px;
+    gap:26px 40px;
   }
   @media(max-width:640px){ .skill-groups{grid-template-columns:1fr;} }
   .skill-group h4{
@@ -363,23 +518,20 @@
     font-size:0.74rem;
     letter-spacing:0.05em;
     text-transform:uppercase;
-    color:var(--ink-faint);
+    color:var(--green-deep);
     margin:0 0 12px;
     font-weight:500;
   }
   .skill-list{
     margin:0; padding:0; list-style:none;
-    color:var(--ink-soft);
-    font-size:0.92rem;
-    display:flex; flex-wrap:wrap; gap:6px 0;
+    display:flex; flex-wrap:wrap; gap:8px;
   }
   .skill-list li{
-    position:relative;
-  }
-  .skill-list li:not(:last-child)::after{
-    content:"·";
-    color:var(--ink-faint);
-    margin:0 9px;
+    font-size:0.82rem;
+    color:var(--green-deep);
+    background:var(--green-light);
+    padding:5px 12px;
+    border-radius:20px;
   }
 
   /* ---------- EDUCATION ---------- */
@@ -412,7 +564,7 @@
     color:var(--ink-faint);
   }
   footer a{text-decoration:none; color:var(--ink-soft);}
-  footer a:hover{color:var(--brass-deep);}
+  footer a:hover{color:var(--green-deep);}
 
   /* ---------- REVEAL ---------- */
   .reveal{opacity:0; transform:translateY(10px); transition:opacity .55s ease, transform .55s ease;}
@@ -425,12 +577,13 @@
   <aside class="sidebar">
     <div class="side-top">
       <svg class="mark" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M3 22 C10 22 14 22 17 21 C22 19 22 8 30 6" stroke="#16263F" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="17" cy="21" r="2.6" fill="#93712A"/>
+        <path d="M3 22 C10 22 14 22 17 21 C22 19 22 8 30 6" stroke="#F7F5EC" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17" cy="21" r="2.6" fill="#8FD9AC"/>
       </svg>
       <div>
         <p class="name">Jason<br>Hathaway</p>
         <p class="title">Business Analysis · Data-Driven Strategy · Process Optimization</p>
+        <div class="status-badge"><span class="dot"></span>Open to Business Analyst roles in Chicago</div>
       </div>
     </div>
 
@@ -438,9 +591,9 @@
 
     <ul class="side-nav" id="sideNav">
       <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
     </ul>
 
@@ -455,10 +608,28 @@
   <main>
 
     <section class="hero" id="about">
-      <p class="eyebrow reveal in">Business Analyst — Support EXP, Chicago</p>
-      <h1 class="reveal in">Finding the exact point where <em>customer loyalty</em> starts to break.</h1>
-      <p class="hero-lede reveal in">I work with financial institutions to turn CX and operations data into recommendations leadership can act on — from a survey redesign at a $3B bank to an AI framework now running across 70+ client projects.</p>
-      <p class="hero-bio reveal in">I studied finance and computer science at Miami University, then split my early career between sell-side advisory at <strong>William Blair</strong> and analytics-heavy consulting roles before landing at <strong>Support EXP</strong>, where I now partner with 40+ financial institutions on customer experience strategy. That combination — deal-side rigor and hands-on data work — is what I bring to every engagement.</p>
+      <p class="eyebrow reveal in">Business Analyst · Chicago, IL</p>
+      <h1 class="reveal in">Turning messy data into <em>decisions worth acting on</em>.</h1>
+      <p class="hero-lede reveal in">I'm a data-driven business analyst who moves between the numbers and the boardroom — comfortable building the model and comfortable presenting it. Right now that means CX and operations analytics for financial institutions; before that, valuation work on the advisory side.</p>
+      <p class="hero-bio reveal in">I studied finance and computer science at Miami University, then sharpened financial modeling through a William Blair-taught valuation program and hands-on consulting internships before joining <strong>Support EXP</strong>, where I started as a Data Analyst and moved into a CX Insights role within my first year. That range — technical modeling, hands-on data work, and direct executive exposure — is what I want to bring to a Business Analyst seat in Chicago.</p>
+
+      <div class="focus-row reveal in">
+        <div class="focus">
+          <span class="focus-icon">01</span>
+          <h4>Data &amp; CX Analytics</h4>
+          <p>Modeling where satisfaction data actually predicts retention, not just what it reports.</p>
+        </div>
+        <div class="focus">
+          <span class="focus-icon">02</span>
+          <h4>Workflow &amp; AI Automation</h4>
+          <p>Replacing manual, multi-tool processes with automated pipelines and agent-based systems.</p>
+        </div>
+        <div class="focus">
+          <span class="focus-icon">03</span>
+          <h4>Strategic &amp; Financial Advisory</h4>
+          <p>Valuation, forecasting, and requirements work that holds up in front of executives.</p>
+        </div>
+      </div>
     </section>
 
     <div class="stat-row reveal in">
@@ -468,121 +639,10 @@
       <div class="stat"><b>40+</b><span>Financial institutions supported, $50MM–$20B in size</span></div>
     </div>
 
-    <section id="experience">
-      <div class="section-head">
-        <svg class="glyph" viewBox="0 0 16 16" fill="none"><path d="M1 12 C5 12 7 12 9 10 C11 8 11 3 15 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <h2>Experience</h2>
-        <div class="rule"></div>
-      </div>
-
-      <div class="entry reveal">
-        <div class="entry-head">
-          <div><p class="entry-role">Data Analyst · <span class="entry-org">Support EXP</span></p></div>
-          <div class="entry-meta">Centerville, OH<br>June 2025 – Present</div>
-        </div>
-        <ul>
-          <li>Partner with stakeholders across <span class="num">40+</span> financial institutions ($50MM–$20B in size) to analyze CX data and deliver strategic recommendations, supporting NPS performance up to <span class="num">140%</span> above industry benchmarks</li>
-          <li>Architect and implement a multi-agent AI framework standardizing research, planning, execution, and QA across <span class="num">70+</span> projects, reducing turnaround time by an average of <span class="num">33%</span></li>
-          <li>Automate <span class="num">20+</span> workflows using SQL Server Agent, SFTP, and ThinkAutomation, reducing manual effort by <span class="num">45%</span> and eliminating bottlenecks</li>
-          <li>Gather business requirements and translate them into detailed roadmaps guiding <span class="num">10+</span> C-suite executive initiatives</li>
-          <li>Rebuild surveys for a $3B bank to map referability drivers by transaction type, boosting analytics accuracy by <span class="num">35%</span></li>
-        </ul>
-      </div>
-
-      <div class="entry reveal">
-        <div class="entry-head">
-          <div><p class="entry-role">Strategic Advisory Apprentice · <span class="entry-org">William Blair</span></p></div>
-          <div class="entry-meta">Chicago, IL<br>July 2024 – August 2024</div>
-        </div>
-        <ul>
-          <li>Led strategic planning and market positioning for the sale of a packaging firm as part of a sell-side team of <span class="num">3</span></li>
-          <li>Identified <span class="num">15</span> potential buyers through analysis of financial profile, strategic fit, and acquisition appetite</li>
-          <li>Performed comps, precedent transactions, DCF, and LBO analyses in Excel to inform a final valuation of <span class="num">$850MM</span></li>
-          <li>Quantified investment risk via WACC calculations, structured debt/equity financing on a 35/65 basis, and presented findings in person to a Managing Director</li>
-        </ul>
-      </div>
-
-      <div class="entry reveal">
-        <div class="entry-head">
-          <div><p class="entry-role">Consulting Intern · <span class="entry-org">Braathe Enterprises</span></p></div>
-          <div class="entry-meta">Saratoga Springs, NY<br>June 2024 – August 2024</div>
-        </div>
-        <ul>
-          <li>Crafted a new operating model with the Founder/CEO to redesign organizational structure around digital business units, driving a <span class="num">20%</span> increase in workflow efficiency</li>
-          <li>Conducted valuation and forecasting analyses supporting strategic direction across <span class="num">6</span> client engagements</li>
-          <li>Led a research project with a team of <span class="num">3</span> on recent M&amp;A market activity and published the findings in a report</li>
-        </ul>
-      </div>
-
-      <div class="entry reveal">
-        <div class="entry-head">
-          <div><p class="entry-role">Advisory Intern · <span class="entry-org">Transamerica</span></p></div>
-          <div class="entry-meta">Centerville, OH<br>May 2023 – August 2023</div>
-        </div>
-        <ul>
-          <li>Developed tailored financial improvement strategies for clients by analyzing individual needs and portfolio data</li>
-          <li>Assessed risk aversion while collaborating with certified advisors to resolve active case challenges</li>
-          <li>Directed <span class="num">12</span> field advising meetings with personal clients under a Senior Marketing Director</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="section-head">
-        <svg class="glyph" viewBox="0 0 16 16" fill="none"><path d="M1 12 C5 12 7 12 9 10 C11 8 11 3 15 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <h2>Projects</h2>
-        <div class="rule"></div>
-      </div>
-
-      <div class="case reveal">
-        <div class="case-top">
-          <h3>The CX Turning Point</h3>
-          <span class="case-period">Nov 2025 – Feb 2026</span>
-        </div>
-        <div class="case-stack">SQL Server · Power BI · Excel</div>
-        <div class="case-body">
-          <span class="case-label">What I did</span>
-          <p>Analyzed <span class="num">150,000+</span> customer interactions across multiple years, channels, and financial institutions to find the point where satisfaction data stops predicting loyalty. The result: a CES <span class="num">4.6</span> effort-instability threshold, past which loyalty begins to fracture in ways NPS alone never surfaces.</p>
-        </div>
-        <div class="chart-wrap">
-          <svg class="chart" viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart showing customer loyalty risk holding flat as effort score rises, then breaking sharply past a CES score of 4.6.">
-            <line class="chart-grid" x1="0" y1="40" x2="760" y2="40"></line>
-            <line class="chart-grid" x1="0" y1="95" x2="760" y2="95"></line>
-            <line class="chart-grid" x1="0" y1="150" x2="760" y2="150"></line>
-            <path class="chart-line" d="M15,115 C120,110 240,104 360,100"></path>
-            <path class="chart-line danger" d="M360,100 C440,96 480,58 540,38 C600,20 660,15 745,10"></path>
-            <g class="chart-marker"><circle cx="360" cy="100" r="4"></circle></g>
-            <text class="chart-marker-label" x="368" y="90">CES 4.6 threshold</text>
-            <text class="chart-axis" x="8" y="178">Low effort</text>
-            <text class="chart-axis" x="686" y="178">High effort</text>
-            <text class="chart-axis" x="8" y="16">Loyalty risk ↑</text>
-          </svg>
-        </div>
-        <div class="case-body">
-          <span class="case-label">Impact</span>
-          <p>Designed the NPS × Effort Matrix used to communicate the finding, which anchored Support EXP's executive insight report.</p>
-        </div>
-        <div class="case-callout">Given top billing in The Financial Brand, reaching 50,000+ senior financial institution leaders.</div>
-      </div>
-
-      <div class="case reveal">
-        <div class="case-top">
-          <h3>Sozo AI</h3>
-          <span class="case-period">Jan 2025 – May 2025</span>
-        </div>
-        <div class="case-stack">Python · OpenAI API · MySQL</div>
-        <div class="case-body">
-          <span class="case-label">What I did</span>
-          <p>Built an MVP for an AI-powered food management app — receipt scanning, inventory tracking, and LLM-generated recipe recommendations — aimed at a <span class="num">$729M</span> market opportunity. Built the MySQL backend and OpenAI-powered recommendation engine myself, then modeled 5-year financial projections (<span class="num">5:1</span> LTV:CAC).</p>
-        </div>
-        <div class="case-callout">Pitched the commercialization strategy to 12 entrepreneurs, investors, and university alumni.</div>
-      </div>
-    </section>
-
     <section id="skills">
       <div class="section-head">
-        <svg class="glyph" viewBox="0 0 16 16" fill="none"><path d="M1 12 C5 12 7 12 9 10 C11 8 11 3 15 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <h2>Skills</h2>
+        <span class="glyph"><svg viewBox="0 0 16 16" fill="none"><path d="M1 12 C5 12 7 12 9 10 C11 8 11 3 15 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <h2>Skills &amp; Tools</h2>
         <div class="rule"></div>
       </div>
       <div class="skill-groups reveal">
@@ -613,9 +673,197 @@
       </div>
     </section>
 
+    <section id="projects">
+      <div class="section-head">
+        <span class="glyph"><svg viewBox="0 0 16 16" fill="none"><path d="M1 12 C5 12 7 12 9 10 C11 8 11 3 15 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <h2>Projects</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div class="case reveal">
+        <div class="case-top">
+          <h3>The CX Turning Point</h3>
+          <span class="case-period">Nov 2025 – Feb 2026</span>
+        </div>
+        <div class="case-stack">SQL Server · Power BI · Excel</div>
+        <div class="case-body">
+          <span class="case-label">What I did</span>
+          <p>Built the dataset and analysis behind Support EXP's executive insight report of the same name — mapping <span class="num">150,000+</span> customer interactions across institutions already scoring in Bain's Excellent (50+) and World-Class (80+) NPS ranges. Even inside those top bands, willingness to refer still tracked tightly with ease of doing business (R² = <span class="num">0.79</span>) — until Customer Effort Score crossed <span class="num">4.6</span>, the point where that relationship broke down.</p>
+        </div>
+        <div class="chart-wrap">
+          <svg class="chart" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scatter plot of Net Promoter Score against Customer Effort Score across four quadrants, with an Effort Instability Line at CES 4.6 separating a stable high-ease cluster from a fragile high-effort cluster.">
+            <line class="chart-grid" x1="60" y1="270" x2="740" y2="270"></line>
+            <line class="chart-grid" x1="60" y1="195" x2="740" y2="195"></line>
+            <line class="chart-grid" x1="60" y1="120" x2="740" y2="120"></line>
+            <line class="chart-grid" x1="60" y1="45" x2="740" y2="45"></line>
+            <line class="chart-grid" x1="60" y1="20" x2="60" y2="270"></line>
+
+            <line class="chart-instability" x1="470" y1="20" x2="470" y2="270" stroke-dasharray="4 4"></line>
+            <text class="chart-marker-label" x="478" y="34">Effort Instability Line — CES 4.6</text>
+
+            <text class="chart-zone" x="70" y="52">Fragile Zone</text>
+            <text class="chart-zone-sub" x="70" y="65">High NPS + High Effort</text>
+            <text class="chart-zone" x="486" y="52">Stability Zone</text>
+            <text class="chart-zone-sub" x="486" y="65">High NPS + High Ease</text>
+            <text class="chart-zone" x="70" y="252">Friction Zone</text>
+            <text class="chart-zone-sub" x="70" y="264">Low NPS + High Effort</text>
+            <text class="chart-zone" x="486" y="252">Opportunity Zone</text>
+            <text class="chart-zone-sub" x="486" y="264">Low NPS + High Ease</text>
+
+            <path class="chart-trend" d="M60,255 C260,205 480,110 740,35"></path>
+
+            <circle cx="309.9" cy="210.4" r="3.2" class="scatter-dot"/>
+            <circle cx="513.3" cy="145.9" r="3.2" class="scatter-dot"/>
+            <circle cx="441.7" cy="147.9" r="3.2" class="scatter-dot"/>
+            <circle cx="144.6" cy="240.0" r="3.2" class="scatter-dot"/>
+            <circle cx="131.9" cy="250.2" r="3.2" class="scatter-dot"/>
+            <circle cx="152.0" cy="264.4" r="3.2" class="scatter-dot"/>
+            <circle cx="372.5" cy="136.1" r="3.2" class="scatter-dot"/>
+            <circle cx="185.5" cy="247.9" r="3.2" class="scatter-dot"/>
+            <circle cx="498.7" cy="82.9" r="3.2" class="scatter-dot"/>
+            <circle cx="467.4" cy="136.6" r="3.2" class="scatter-dot"/>
+            <circle cx="715.5" cy="77.7" r="3.2" class="scatter-dot"/>
+            <circle cx="642.3" cy="84.2" r="3.2" class="scatter-dot"/>
+            <circle cx="198.3" cy="251.7" r="3.2" class="scatter-dot"/>
+            <circle cx="300.4" cy="162.0" r="3.2" class="scatter-dot"/>
+            <circle cx="220.9" cy="207.8" r="3.2" class="scatter-dot"/>
+            <circle cx="505.8" cy="125.1" r="3.2" class="scatter-dot"/>
+            <circle cx="449.1" cy="168.9" r="3.2" class="scatter-dot"/>
+            <circle cx="145.6" cy="263.1" r="3.2" class="scatter-dot"/>
+            <circle cx="531.6" cy="111.9" r="3.2" class="scatter-dot"/>
+            <circle cx="303.9" cy="178.7" r="3.2" class="scatter-dot"/>
+            <circle cx="390.3" cy="170.9" r="3.2" class="scatter-dot"/>
+            <circle cx="602.4" cy="66.2" r="3.2" class="scatter-dot"/>
+            <circle cx="260.3" cy="194.7" r="3.2" class="scatter-dot"/>
+            <circle cx="435.1" cy="110.6" r="3.2" class="scatter-dot"/>
+            <circle cx="562.1" cy="112.2" r="3.2" class="scatter-dot"/>
+            <circle cx="718.0" cy="71.2" r="3.2" class="scatter-dot"/>
+            <circle cx="368.5" cy="142.9" r="3.2" class="scatter-dot"/>
+            <circle cx="203.1" cy="221.2" r="3.2" class="scatter-dot"/>
+            <circle cx="132.9" cy="231.6" r="3.2" class="scatter-dot"/>
+            <circle cx="583.9" cy="82.4" r="3.2" class="scatter-dot"/>
+            <circle cx="652.9" cy="78.6" r="3.2" class="scatter-dot"/>
+            <circle cx="540.8" cy="95.7" r="3.2" class="scatter-dot"/>
+            <circle cx="469.1" cy="131.4" r="3.2" class="scatter-dot"/>
+            <circle cx="630.8" cy="37.2" r="3.2" class="scatter-dot"/>
+            <circle cx="403.3" cy="138.0" r="3.2" class="scatter-dot"/>
+            <circle cx="146.3" cy="224.4" r="3.2" class="scatter-dot"/>
+            <circle cx="510.9" cy="75.1" r="3.2" class="scatter-dot"/>
+            <circle cx="619.6" cy="92.5" r="3.2" class="scatter-dot"/>
+            <circle cx="348.4" cy="156.7" r="3.2" class="scatter-dot"/>
+            <circle cx="122.6" cy="251.2" r="3.2" class="scatter-dot"/>
+            <circle cx="213.0" cy="246.6" r="3.2" class="scatter-dot"/>
+            <circle cx="145.2" cy="219.5" r="3.2" class="scatter-dot"/>
+            <circle cx="189.0" cy="244.8" r="3.2" class="scatter-dot"/>
+            <circle cx="351.6" cy="139.9" r="3.2" class="scatter-dot"/>
+            <circle cx="158.7" cy="239.7" r="3.2" class="scatter-dot"/>
+            <circle cx="450.2" cy="104.7" r="3.2" class="scatter-dot"/>
+
+            <text class="chart-axis" x="60" y="288">3.6</text>
+            <text class="chart-axis" x="732" y="288">5.0</text>
+            <text class="chart-axis-title" x="400" y="298" text-anchor="middle">Customer Effort Score (CES) — ease of doing business →</text>
+            <text class="chart-axis-title" x="66" y="30">Willingness to refer (NPS) ↑</text>
+            <text class="chart-r2" x="732" y="255" text-anchor="end">R² = 0.79</text>
+          </svg>
+        </div>
+        <div class="case-body">
+          <span class="case-label">Why it matters</span>
+          <p>The matrix reframes a debate a lot of CX teams are having right now: NPS alone can't tell you which "promoter" relationships are actually stable. Institutions sitting in the fragile zone look fine on a scorecard and are quietly at risk.</p>
+        </div>
+        <div class="case-callout">Designed the NPS × Effort Matrix featured in Support EXP's executive insight report — given top billing in The Financial Brand and reaching 50,000+ senior financial institution leaders.</div>
+        <div class="case-links">
+          <span class="case-links-label">Featured in</span>
+          <a href="https://thefinancialbrand.com/news/customer-experience-banking/are-banks-addicted-to-a-dead-cx-metric-its-time-to-go-beyond-the-score-192497" target="_blank" rel="noopener">The Financial Brand ↗</a>
+          <a href="https://www.bankbusiness.us/details/750/Support-EXP-Releases-The-CX-Turning-Point-New-Behavioral-Analysis-Reveals-Why-Traditional-Loyalty-Metrics-Are-Losing-Predictive-Power" target="_blank" rel="noopener">Press Release ↗</a>
+        </div>
+      </div>
+
+      <div class="case reveal">
+        <div class="case-top">
+          <h3>Sozo AI</h3>
+          <span class="case-period">Jan 2025 – May 2025</span>
+        </div>
+        <div class="case-stack">Python · OpenAI API · MySQL</div>
+        <div class="case-body">
+          <span class="case-label">What I did</span>
+          <p>Co-founded Sozo AI as <span class="num">CTO</span>, alongside a team of five — an AI-powered food management app with receipt scanning, inventory tracking, and LLM-generated recipe recommendations. Built the MySQL backend and OpenAI-powered recommendation engine, then modeled 5-year financial projections (<span class="num">5:1</span> LTV:CAC) against a <span class="num">$729M</span> serviceable obtainable market.</p>
+        </div>
+        <div class="case-callout">Pitched the commercialization strategy to 12 entrepreneurs, investors, and university alumni.</div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <span class="glyph"><svg viewBox="0 0 16 16" fill="none"><path d="M1 12 C5 12 7 12 9 10 C11 8 11 3 15 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <h2>Experience</h2>
+        <div class="rule"></div>
+      </div>
+
+      <div class="entry entry-grouped reveal">
+        <div class="entry-head">
+          <div><p class="entry-role entry-role-company"><span class="entry-org">Support EXP</span></p></div>
+          <div class="entry-meta">Centerville, OH<br>June 2025 – Present</div>
+        </div>
+        <p class="entry-frame">Customer experience analytics and process automation for a portfolio of banks and credit unions from $50MM to $20B in assets.</p>
+
+        <div class="sub-role">
+          <div class="sub-role-head">
+            <h5>CX Insights Analyst</h5>
+            <span class="sub-dates">May 2026 – Present</span>
+          </div>
+          <ul>
+            <li>Partner with stakeholders across <span class="num">40+</span> financial institutions ($50MM–$20B in size) to analyze CX data and deliver strategic recommendations that support NPS performance up to <span class="num">140%</span> above industry benchmarks</li>
+            <li>Architect and implement a multi-agent AI framework that standardizes research, planning, execution, and QA processes for <span class="num">70+</span> projects, replacing legacy workflows and reducing turnaround time by an average of <span class="num">33%</span></li>
+            <li>Build and present 30–40 slide executive "data translation" decks — CX insights, visuals, and strategic roadmaps — that guide C-suite decision-making across the client portfolio</li>
+          </ul>
+        </div>
+
+        <div class="sub-role">
+          <div class="sub-role-head">
+            <h5>Data Analyst</h5>
+            <span class="sub-dates">June 2025 – May 2026</span>
+          </div>
+          <ul>
+            <li>Streamlined client processes by automating <span class="num">20+</span> workflows using SQL Server Agent, SFTP, and ThinkAutomation — reducing manual effort by <span class="num">45%</span>, lowering costs, and eliminating bottlenecks</li>
+            <li>Gathered business requirements and translated them into detailed roadmaps to guide <span class="num">10+</span> C-suite executive initiatives</li>
+            <li>Rebuilt surveys for a $3B bank to map referability drivers by transaction type, boosting analytics accuracy by <span class="num">35%</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry reveal">
+        <div class="entry-head">
+          <div><p class="entry-role">Strategic Advisory Apprentice · <span class="entry-org">William Blair</span></p></div>
+          <div class="entry-meta">Chicago, IL<br>July 2024 – August 2024</div>
+        </div>
+        <ul>
+          <li>Led strategic planning and market positioning for the sale of a packaging firm as part of a sell-side team of <span class="num">3</span></li>
+          <li>Identified <span class="num">15</span> potential buyers through analysis of financial profile, strategic fit, and acquisition appetite</li>
+          <li>Performed comps, precedent transactions, DCF, and LBO analyses in Excel to inform a final valuation of <span class="num">$850MM</span></li>
+          <li>Quantified investment risk via WACC calculations, structured debt/equity financing on a 35/65 basis, and presented findings in person to a Managing Director</li>
+        </ul>
+      </div>
+
+      <div class="entry reveal">
+        <div class="entry-head">
+          <div><p class="entry-role">Consulting Intern · <span class="entry-org">Braathe Enterprises</span></p></div>
+          <div class="entry-meta">Saratoga Springs, NY<br>June 2024 – August 2024</div>
+        </div>
+        <p class="entry-frame">Built a new operating model with the Founder/CEO to prioritize digital business units (+20% workflow efficiency), and led valuation and forecasting analysis across six client engagements.</p>
+      </div>
+
+      <div class="entry reveal">
+        <div class="entry-head">
+          <div><p class="entry-role">Advisory Intern · <span class="entry-org">Transamerica</span></p></div>
+          <div class="entry-meta">Centerville, OH<br>May 2023 – August 2023</div>
+        </div>
+        <p class="entry-frame">Developed tailored financial improvement strategies for individual clients and directed 12 field advising meetings — early exposure to client-facing financial analysis.</p>
+      </div>
+    </section>
+
     <section id="education">
       <div class="section-head">
-        <svg class="glyph" viewBox="0 0 16 16" fill="none"><path d="M1 12 C5 12 7 12 9 10 C11 8 11 3 15 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="glyph"><svg viewBox="0 0 16 16" fill="none"><path d="M1 12 C5 12 7 12 9 10 C11 8 11 3 15 2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
         <h2>Education</h2>
         <div class="rule"></div>
       </div>
@@ -623,7 +871,7 @@
         <div>
           <h3>Bachelor of Science in Finance, Minor in Computer Science</h3>
           <p>Miami University — Oxford, OH</p>
-          <p>Cum Laude · 4-Year Redhawk Merit Scholar ($10,000 annually) · Chicago Finance Scholar ($2,600)</p>
+          <p>Cum Laude · 4-Year Redhawk Merit Scholar · Chicago Finance Scholar</p>
         </div>
         <div class="dates">August 2021 – May 2025</div>
       </div>
